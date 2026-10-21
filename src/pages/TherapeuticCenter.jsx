@@ -349,14 +349,13 @@ export default function TherapeuticCenter() {
                     variant="therapeutic"
                     surface={SOFT}
                     members={[
-                        { name: "Paola Arboleda", role: "Psicóloga Clínica", image: "/TeamCTI/Paola%20Arboleda.webp" },
-                        { name: "Clara Peñafiel", role: "Psicóloga", image: "/TeamCTI/Clara%20Penafiel.webp" },
-                        { name: "Antonio Monar", role: "Psicólogo", image: "/TeamCTI/Antonio%20Monar.webp" },
-                        { name: "Anshi Rodriguez", role: "Terapia del lenguaje", image: "/TeamCTI/Anshi%20Rodriguez.webp" },
-                        { name: "Byron Pergueza", role: "Terapia del lenguaje", image: "/TeamCTI/Byron%20Pergueza.webp" },
-                        // Sin foto todavía (se muestran sus iniciales)
-                        { name: "Maria Narvaez", role: "Psicóloga" },
-                        { name: "Andres Ortega", role: "Fisioterapeuta" },
+                        { name: "Msc. Paola Arboleda", role: "Administradora", image: "/TeamCTI/Paola%20Arboleda.webp" },
+                        { name: "Msc. Clara Peñafiel", role: "Neuropsicología", image: "/TeamCTI/Clara%20Penafiel.webp" },
+                        { name: "Lcdo. Antonio Monar", role: "Psicología", image: "/TeamCTI/Antonio%20Monar.webp" },
+                        { name: "Lcda. Sarai Mejia", role: "Psicología", image: "/TeamCTI/Sarai%20Mejia.webp" },
+                        { name: "Lcda. Anshi Rodriguez", role: "Terapia de lenguaje", image: "/TeamCTI/Anshi%20Rodriguez.webp" },
+                        { name: "Lcdo. Byron Pergueza", role: "Terapia de lenguaje", image: "/TeamCTI/Byron%20Pergueza.webp" },
+                        { name: "Lcdo. Andrés Ortega", role: "Terapia física", image: "/TeamCTI/Andres%20Ortega.webp" },
                     ]}
                 />
                 </div>

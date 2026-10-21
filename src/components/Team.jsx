@@ -9,14 +9,24 @@ const defaultMembers = [
         image: "/TeamFA/Maria%20Fernanda.webp"
     },
     {
-        name: "Anthony Karter",
+        name: "Anthony Silva",
         role: "Director de Comunicación",
-        image: "/TeamFA/Anthony%20Karter.webp"
+        image: "/TeamFA/Anthony%20Silva.webp"
     },
     {
         name: "Milton Solano",
         role: "Técnico en Discapacidad",
         image: "/TeamFA/Milton%20Solano.webp"
+    },
+    {
+        name: "Karolina Endara",
+        role: "Especialista en Rehabilitación",
+        image: "/TeamFA/Karolina%20Endara.webp"
+    },
+    // Sin foto todavía (se muestran sus iniciales): al llegar, añadir image: "/TeamFA/Mayra%20Escobar.webp"
+    {
+        name: "Mayra Escobar",
+        role: "Técnico en Discapacidad"
     }
 ];
 
@@ -35,6 +45,12 @@ const VARIANTS = {
     },
 };
 
+// Columna central (de 3) más baja; una última fila incompleta queda centrada bajo ella, así que baja entera
+function isDropped(index, total) {
+    const lastRowStart = Math.floor((total - 1) / 3) * 3;
+    return index % 3 === 1 || (lastRowStart > 0 && total % 3 !== 0 && index >= lastRowStart);
+}
+
 export default function Team({ variant = 'primary', members = defaultMembers, surface = 'bg-white dark:bg-dark-950' }) {
     const v = VARIANTS[variant] || VARIANTS.primary;
 
@@ -50,12 +66,13 @@ export default function Team({ variant = 'primary', members = defaultMembers, su
                     subtitle="Profesionales comprometidos con la inclusión, la innovación y el bienestar de nuestra comunidad."
                 />
 
-                <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 lg:pb-12" stagger={0.12}>
+                {/* Filas centradas: una última fila incompleta queda al centro y no huérfana a la izquierda */}
+                <Stagger className="flex flex-wrap justify-center gap-x-10 gap-y-14 lg:pb-12" stagger={0.12}>
                     {members.map((member, index) => (
                         <StaggerItem
                             key={index}
                             variant="up"
-                            className={`group text-center ${index % 3 === 1 ? 'lg:translate-y-12' : ''}`}
+                            className={`group text-center w-full sm:w-[calc((100%-2.5rem)/2)] lg:w-[calc((100%-5rem)/3)] ${isDropped(index, members.length) ? 'lg:translate-y-12' : ''}`}
                         >
                             <div className="relative mx-auto w-full max-w-[19rem] aspect-[3/4] rounded-[1.75rem] overflow-hidden bg-dark-100 dark:bg-dark-900 shadow-xl ring-1 ring-dark-900/5 dark:ring-white/10">
                                 {member.image ? (
