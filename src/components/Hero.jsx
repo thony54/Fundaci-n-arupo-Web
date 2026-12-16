@@ -9,7 +9,7 @@ import { ShimmerButton } from './magicui/ShimmerButton';
 import arupoLogo from '../assets/Logo Fundacion Arupo Color/Logo Fundacion Arupo.png';
 
 const stats = [
-    { value: 33568, label: 'Atenciones' },
+    { value: 55568, label: 'Atenciones' },
     { value: 10, label: 'Provincias alcanzadas' },
     { value: 509, label: 'Pasantías' },
     { value: 2563, label: 'Funcionarios capacitados' },
