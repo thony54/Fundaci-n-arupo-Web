@@ -198,9 +198,9 @@ function AlbumCard({ album, onOpen, eager, index = 0 }) {
                         {album.title}
                     </h3>
                     {album.location && (
-                        <p className="mt-auto flex items-center gap-1.5 text-sm text-dark-500 dark:text-dark-400">
-                            <PinIcon className="w-4 h-4 flex-shrink-0 text-primary-500" />
-                            <span className="truncate">{album.location}</span>
+                        <p className="mt-auto flex items-start gap-1.5 text-sm text-dark-500 dark:text-dark-400">
+                            <PinIcon className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary-500" />
+                            <span>{album.location}</span>
                         </p>
                     )}
                 </div>

@@ -6,8 +6,7 @@
 // etiqueta ("1 Ferias") define el orden y no se muestra en la web.
 //
 // Enlace a la publicación: si la carpeta del álbum tiene un .txt (o un acceso directo
-// .url) con el enlace de Facebook, Instagram, etc., la web muestra un botón "Ver más en …"
-// y solo las 5 primeras fotos.
+// .url) con el enlace de Facebook, Instagram, etc., la web muestra un botón "Ver más en …".
 //
 // Ejecuta  npm run galeria  y por cada foto se generan en src/assets/galeria/<misma ruta>/:
 //   <n>.webp        → 1600px, para verla en grande
@@ -86,8 +85,6 @@ async function main() {
                 const output = path.join(outDir, 'enlace.txt');
                 expected.add(output);
                 await writeFile(output, links.join('\n') + '\n');
-                const total = files.filter((f) => EXTS.test(f)).length;
-                if (total > 5) console.warn(`  ⚠ ${tag}/${album} tiene ${total} fotos y un enlace: en la web se muestran las 5 primeras.`);
             }
 
             for (const file of files) {
