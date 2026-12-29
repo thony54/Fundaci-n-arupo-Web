@@ -1,8 +1,9 @@
 // Galería generada automáticamente desde
 //   src/assets/galeria/<Etiqueta>/<Nombre del evento - Ubicación>/<n>.webp
 // (esos archivos los crea `npm run galeria` a partir de galeria-originales/).
-// Un prefijo numérico en la etiqueta ("1 Ferias") o en el álbum ("01 Pregón…") sirve para
-// ordenar y no se muestra. Los álbumes con enlace.txt llevan botón a la publicación.
+// Un prefijo numérico en la etiqueta ("1 Ferias") o en el álbum sirve para ordenar y no se
+// muestra. En los álbumes es la fecha y el orden dentro del día: "2026103001 Pregón…".
+// Los álbumes con enlace.txt llevan botón a la publicación.
 
 const files = import.meta.glob('../assets/galeria/*/*/*.webp', { eager: true, import: 'default', query: '?url' });
 
@@ -43,7 +44,7 @@ for (const [path, src] of Object.entries(files)) {
             tagKey: tagDir,
             tag: stripOrder(tagDir),
             title: stripOrder(parts.join(' - ')),
-            order: Number(albumDir.match(/^(\d+)[\s._-]/)?.[1] ?? 999),
+            order: Number(albumDir.match(/^(\d+)[\s._-]/)?.[1] ?? Number.MAX_SAFE_INTEGER),
             location,
             photos: [],
         });
