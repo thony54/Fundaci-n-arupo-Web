@@ -34,3 +34,6 @@ docs/
 
 # Fotos originales de la galería (se optimizan con `npm run galeria`)
 galeria-originales/
+
+# Publicaciones por clasificar (fotos + enlace) antes de pasar a galeria-originales/
+publicaciones-nuevas/

@@ -22,6 +22,20 @@ const PhotosIcon = (props) => (
     </svg>
 );
 
+// Botones hacia la publicación original en redes (ver enlace.txt en src/data/gallery.js)
+function PublicationLinks({ links, className }) {
+    return links.map(({ url, label }) => (
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 font-semibold ${className}`}>
+            {label}
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="w-4 h-4 flex-shrink-0">
+                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+            </svg>
+            <span className="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+    ));
+}
+
 function Lightbox({ album, index, onClose, onNavigate }) {
     const { photos } = album;
     const photo = photos[index];
@@ -120,6 +134,15 @@ function Lightbox({ album, index, onClose, onNavigate }) {
                 )}
             </div>
 
+            {album.links.length > 0 && (
+                <div className="flex flex-wrap justify-center gap-3 px-4 pb-4">
+                    <PublicationLinks
+                        links={album.links}
+                        className="px-6 py-3 rounded-full text-sm text-white bg-gradient-to-r from-primary-500 via-primary-600 to-[#a13d6d] hover:brightness-110 transition"
+                    />
+                </div>
+            )}
+
             {photos.length > 1 && (
                 <div ref={stripRef} className="flex gap-2 overflow-x-auto px-4 sm:px-8 pb-4 sm:pb-6 justify-start sm:justify-center">
                     {photos.map((p, i) => (
@@ -143,44 +166,51 @@ function Lightbox({ album, index, onClose, onNavigate }) {
 function AlbumCard({ album, onOpen, eager, index = 0 }) {
     const count = album.photos.length;
     return (
-        <button
-            type="button"
-            onClick={onOpen}
-            className={`group arupo-card arupo-card-hover ${index % 2 ? 'petal-alt' : 'petal-lg'} w-full h-full text-left flex flex-col overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-500/50`}
-        >
-            <div className="aspect-[4/3] w-full relative overflow-hidden flex-shrink-0 bg-dark-100 dark:bg-dark-950">
-                <img
-                    src={album.cover.thumb}
-                    alt={album.title}
-                    loading={eager ? 'eager' : 'lazy'}
-                    decoding="async"
-                    width="640"
-                    height="480"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-950/55 via-transparent to-transparent" />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-primary-500/0 to-arupo-purple/0 group-hover:from-primary-500/15 group-hover:to-arupo-purple/20 transition-colors duration-500" />
-                <span className="absolute top-4 left-4 bg-white/90 dark:bg-dark-900/90 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-dark-900 dark:text-white px-3 py-1.5 rounded-full shadow-sm">
-                    {album.tag}
-                </span>
-                {count > 1 && (
-                    <span className="absolute bottom-4 right-4 flex items-center gap-1.5 bg-gradient-to-r from-primary-500/90 to-[#a13d6d]/90 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg">
-                        <PhotosIcon className="w-3.5 h-3.5" />{count} fotos
+        <div className={`group arupo-card arupo-card-hover ${index % 2 ? 'petal-alt' : 'petal-lg'} w-full h-full flex flex-col overflow-hidden`}>
+            <button
+                type="button"
+                onClick={onOpen}
+                className="flex-grow w-full text-left flex flex-col focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-primary-500/50"
+            >
+                <div className="aspect-[4/3] w-full relative overflow-hidden flex-shrink-0 bg-dark-100 dark:bg-dark-950">
+                    <img
+                        src={album.cover.thumb}
+                        alt={album.title}
+                        loading={eager ? 'eager' : 'lazy'}
+                        decoding="async"
+                        width="640"
+                        height="480"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-950/55 via-transparent to-transparent" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-primary-500/0 to-arupo-purple/0 group-hover:from-primary-500/15 group-hover:to-arupo-purple/20 transition-colors duration-500" />
+                    <span className="absolute top-4 left-4 bg-white/90 dark:bg-dark-900/90 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-dark-900 dark:text-white px-3 py-1.5 rounded-full shadow-sm">
+                        {album.tag}
                     </span>
-                )}
-            </div>
-            <div className="p-5 lg:p-6 flex-grow flex flex-col gap-2">
-                <h3 className="text-base lg:text-lg font-bold text-dark-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-snug line-clamp-3">
-                    {album.title}
-                </h3>
-                {album.location && (
-                    <p className="mt-auto flex items-center gap-1.5 text-sm text-dark-500 dark:text-dark-400">
-                        <PinIcon className="w-4 h-4 flex-shrink-0 text-primary-500" />
-                        <span className="truncate">{album.location}</span>
-                    </p>
-                )}
-            </div>
-        </button>
+                    {count > 1 && (
+                        <span className="absolute bottom-4 right-4 flex items-center gap-1.5 bg-gradient-to-r from-primary-500/90 to-[#a13d6d]/90 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg">
+                            <PhotosIcon className="w-3.5 h-3.5" />{count} fotos
+                        </span>
+                    )}
+                </div>
+                <div className="p-5 lg:p-6 flex-grow flex flex-col gap-2">
+                    <h3 className="text-base lg:text-lg font-bold text-dark-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-snug line-clamp-3">
+                        {album.title}
+                    </h3>
+                    {album.location && (
+                        <p className="mt-auto flex items-center gap-1.5 text-sm text-dark-500 dark:text-dark-400">
+                            <PinIcon className="w-4 h-4 flex-shrink-0 text-primary-500" />
+                            <span className="truncate">{album.location}</span>
+                        </p>
+                    )}
+                </div>
+            </button>
+            {album.links.length > 0 && (
+                <div className="flex flex-wrap gap-x-5 gap-y-2 mx-5 lg:mx-6 py-4 border-t border-primary-100 dark:border-dark-800">
+                    <PublicationLinks links={album.links} className="text-sm text-primary-600 dark:text-primary-400 hover:underline underline-offset-4" />
+                </div>
+            )}
+        </div>
     );
 }
 
